@@ -1,44 +1,62 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Sign In - VoteFlow{% endblock %}
+{% block title %}Welcome Back - VoteFlow{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
 
 {% block content %}
-<div class="registration-container">
-    <div class="registration-card">
+<div class="login-container">
+    <div class="login-card">
         <!-- Logo Section -->
         <div class="logo-section">
             <img src="{% static 'images/VoteFlowLogo.png' %}" alt="VoteFlow Logo" class="logo">
             <h1 class="brand-name">VoteFlow</h1>
         </div>
         
-        <!-- Form Title -->
-        <h2 class="form-title">Sign In to Your Account</h2>
+        <!-- Welcome Back Title -->
+        <h2 class="welcome-title">Welcome Back</h2>
         
-        <!-- Sign In Form -->
-        <form method="post" class="registration-form">
+        <!-- Display Messages -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <!-- Login Form -->
+        <form method="post" class="login-form">
             {% csrf_token %}
             
-            <!-- Email -->
+            <!-- Full Address (Username) -->
             <div class="form-group full-width">
-                <label for="email">Email Address</label>
-                <input type="email" name="email" id="email" class="form-input" placeholder="Email Address" required>
+                <label for="username">Full Address</label>
+                <input type="text" name="username" id="username" class="form-input" placeholder="Full Address" required>
             </div>
             
             <!-- Password -->
             <div class="form-group full-width">
                 <label for="password">Password</label>
-                <input type="password" name="password" id="password" class="form-input" placeholder="Password" required>
+                <input type="password" name="password" id="password" class="form-input" placeholder="••••••••" required>
             </div>
             
             <!-- Submit Button -->
-            <button type="submit" class="btn-submit">Sign In</button>
+            <button type="submit" class="btn-login">Log In</button>
         </form>
         
-        <!-- Registration Link -->
-        <p class="signin-link">
-            Don't have an account? <a href="{% url 'accounts:register' %}">Create Account</a>
-        </p>
+        <!-- Additional Links -->
+        <div class="login-links">
+            <a href="#" class="forgot-password">Forgot Password?</a>
+            <p class="signup-link">
+                New to VoteFlow? <a href="{% url 'accounts:register' %}">Sign up here.</a>
+            </p>
+        </div>
     </div>
 </div>
 {% endblock %}

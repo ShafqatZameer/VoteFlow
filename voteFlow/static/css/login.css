@@ -1,0 +1,202 @@
+/* Login Page Specific Styles */
+
+/* Login Container */
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Login Card */
+.login-card {
+    background: white;
+    border-radius: 16px;
+    padding: 45px 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+/* Logo Section - Centered */
+.login-card .logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.login-card .logo-section img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.login-card .logo-section .brand-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a202c;
+}
+
+/* Welcome Title */
+.welcome-title {
+    text-align: left;
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 25px;
+}
+
+/* Login Form */
+.login-form {
+    width: 100%;
+}
+
+/* Form Group for Login - Side by Side Labels */
+.login-form .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.login-form .form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a5ba8;
+    margin-bottom: 8px;
+}
+
+.login-form .form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #2d3748;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+}
+
+.login-form .form-input:focus {
+    outline: none;
+    border-color: #4a5ba8;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(74, 91, 168, 0.1);
+}
+
+.login-form .form-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Login Button */
+.btn-login {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #3b4d99 0%, #4a5ba8 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    background: linear-gradient(135deg, #4a5ba8 0%, #3b4d99 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(59, 77, 153, 0.3);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+/* Login Links */
+.login-links {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.forgot-password {
+    display: block;
+    color: #4a5ba8;
+    font-size: 14px;
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+.forgot-password:hover {
+    color: #3b4d99;
+    text-decoration: underline;
+}
+
+.signup-link {
+    font-size: 14px;
+    color: #4a5568;
+    margin: 0;
+}
+
+.signup-link a {
+    color: #4a5ba8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Messages */
+.messages {
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.message.success {
+    background-color: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+
+.message.error {
+    background-color: #fff5f5;
+    border: 1px solid #fc8181;
+    color: #c53030;
+}
+
+.message.info {
+    background-color: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #1e40af;
+}
+
+/* Responsive Design for Login */
+@media (max-width: 600px) {
+    .login-card {
+        padding: 35px 30px;
+    }
+    
+    .welcome-title {
+        font-size: 20px;
+    }
+    
+    .login-card .logo-section img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .login-card .logo-section .brand-name {
+        font-size: 20px;
+    }
+}

@@ -15,95 +15,7 @@ body {
     padding: 20px;
 }
 
-/* Registration Container */
-.registration-container {
-    width: 100%;
-    max-width: 600px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Registration Card */
-.registration-card {
-    background: white;
-    border-radius: 20px;
-    padding: 40px 35px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    width: 100%;
-}
-
-/* Logo Section */
-.logo-section {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 25px;
-}
-
-.logo {
-    width: 45px;
-    height: 45px;
-    margin-right: 12px;
-}
-
-.brand-name {
-    font-size: 26px;
-    font-weight: 700;
-    color: #1a202c;
-}
-
-/* Form Title */
-.form-title {
-    text-align: center;
-    font-size: 22px;
-    font-weight: 600;
-    color: #2d3748;
-    margin-bottom: 30px;
-}
-
-/* Registration Form */
-.registration-form {
-    width: 100%;
-}
-
-/* Form Row */
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-/* Form Group */
-.form-group {
-    display: flex;
-    flex-direction: column;
-}
-
-.form-group.full-width {
-    margin-bottom: 15px;
-}
-
-.form-group label {
-    font-size: 13px;
-    font-weight: 500;
-    color: #4a5568;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-}
-
-/* Info Icon */
-.info-icon {
-    margin-left: 6px;
-    cursor: help;
-    font-size: 14px;
-    color: #4299e1;
-}
-
-/* Form Inputs */
-.form-input,
+/* Common Input Styles */
 input[type="text"],
 input[type="email"],
 input[type="password"] {
@@ -117,7 +29,6 @@ input[type="password"] {
     background-color: #f7fafc;
 }
 
-.form-input:focus,
 input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus {
@@ -127,114 +38,8 @@ input[type="password"]:focus {
     box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
 }
 
-.form-input::placeholder {
+input::placeholder {
     color: #a0aec0;
-}
-
-/* Password Wrapper */
-.password-wrapper {
-    position: relative;
-}
-
-.password-strength {
-    position: absolute;
-    right: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 12px;
-    color: #48bb78;
-    font-weight: 600;
-    pointer-events: none;
-}
-
-/* Help Text */
-.help-text {
-    font-size: 12px;
-    color: #718096;
-    margin-top: 4px;
-}
-
-/* Submit Button */
-.btn-submit {
-    width: 100%;
-    padding: 14px;
-    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 25px;
-    transition: all 0.3s ease;
-}
-
-.btn-submit:hover {
-    background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
-}
-
-.btn-submit:active {
-    transform: translateY(0);
-}
-
-/* Sign In Link */
-.signin-link {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 14px;
-    color: #4a5568;
-}
-
-.signin-link a {
-    color: #4299e1;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.signin-link a:hover {
-    text-decoration: underline;
-}
-
-/* Error Messages */
-.error-messages {
-    background-color: #fff5f5;
-    border: 1px solid #fc8181;
-    border-radius: 8px;
-    padding: 12px;
-    margin-bottom: 20px;
-}
-
-.error-text {
-    color: #c53030;
-    font-size: 13px;
-    margin: 4px 0;
-}
-
-/* Responsive Design */
-@media (max-width: 600px) {
-    .registration-card {
-        padding: 30px 25px;
-    }
-    
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-    
-    .logo {
-        width: 35px;
-        height: 35px;
-    }
-    
-    .brand-name {
-        font-size: 22px;
-    }
-    
-    .form-title {
-        font-size: 20px;
-    }
 }
 
 /* Additional styling for Django form errors */
