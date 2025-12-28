@@ -5,26 +5,20 @@ from django.contrib.auth.models import AbstractUser
 
 class CustomUser(AbstractUser):
     """Custom user model for VoteFlow with voter-specific fields"""
-    full_name = models.CharField(max_length=255)
-    city = models.CharField(max_length=100)
-    na_no = models.CharField(max_length=20, verbose_name="NA No (National Assembly)")
-    phone_number = models.CharField(max_length=20, unique=True)
+    full_name = models.CharField(max_length=255, blank=True)
+    city = models.CharField(max_length=100, blank=True)
+    na_no = models.CharField(max_length=20, verbose_name="NA No (National Assembly)", blank=True)
+    phone_number = models.CharField(max_length=20, blank=True)
     
-    # Override username to use email
-    username = models.CharField(max_length=150, unique=True, blank=True)
-    email = models.EmailField(unique=True)
+    # Keep email as optional
+    email = models.EmailField(blank=True)
     
-    USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['full_name', 'phone_number']
-    
-    def save(self, *args, **kwargs):
-        # Auto-generate username from email if not provided
-        if not self.username:
-            self.username = self.email.split('@')[0]
-        super().save(*args, **kwargs)
+    # Use username as default (Django's standard way)
+    USERNAME_FIELD = 'username'
+    REQUIRED_FIELDS = ['email']
     
     def __str__(self):
-        return self.email
+        return self.username
     
     class Meta:
         verbose_name = 'User'
