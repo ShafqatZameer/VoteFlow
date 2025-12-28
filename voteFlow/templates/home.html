@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - VoteFlow{% endblock %}
+
+{% block content %}
+<div class="registration-container">
+    <div class="registration-card">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <img src="{% static 'images/VoteFlowLogo.png' %}" alt="VoteFlow Logo" class="logo">
+            <h1 class="brand-name">VoteFlow</h1>
+        </div>
+        
+        <h2 class="form-title">Welcome to VoteFlow!</h2>
+        
+        <p style="text-align: center; margin: 20px 0; color: #4a5568;">
+            Your account has been created successfully.
+        </p>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="{% url 'accounts:register' %}" style="color: #4299e1; text-decoration: none; font-weight: 600;">← Back to Registration</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
