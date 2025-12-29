@@ -24,6 +24,9 @@ from . import views
 # Root URL redirect to login
 def root_redirect(request):
     if request.user.is_authenticated:
+        # Redirect based on user role
+        if request.user.is_staff:
+            return redirect('voting:admin_dashboard')
         return redirect('home')
     return redirect('accounts:signin')
 

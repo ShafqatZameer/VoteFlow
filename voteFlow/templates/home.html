@@ -25,9 +25,6 @@
                     </div>
                     <div class="nav-buttons">
                         <a href="{% url 'voting:ballot' %}" class="btn btn-primary">Cast Your Vote</a>
-                        {% if user.is_staff %}
-                        <a href="{% url 'voting:admin_dashboard' %}" class="btn btn-primary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">Admin Panel</a>
-                        {% endif %}
                         <a href="{% url 'accounts:logout' %}" class="btn btn-secondary">Logout</a>
                     </div>
                 {% else %}
