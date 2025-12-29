@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cast Your Vote - VoteFlow{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/ballot.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="ballot-container">
+    <div class="ballot-card">
+        <!-- Decorative Corner -->
+        <div class="corner-decoration top-left"></div>
+        <div class="corner-decoration top-right"></div>
+        <div class="corner-decoration bottom-left"></div>
+        <div class="corner-decoration bottom-right"></div>
+        
+        <!-- Header -->
+        <div class="ballot-header">
+            <img src="{% static 'images/VoteFlowLogo.png' %}" alt="VoteFlow Logo" class="ballot-logo">
+            <h1 class="ballot-brand">VoteFlow</h1>
+            <p class="ballot-subtitle">Official Election Ballot - [{% now "F d, Y" %}]</p>
+        </div>
+        
+        <!-- Title -->
+        <h2 class="ballot-title">Cast Your Vote</h2>
+        <div class="title-divider"></div>
+        
+        <!-- Messages -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <!-- Voting Form -->
+        <form method="post" id="votingForm" class="voting-form">
+            {% csrf_token %}
+            
+            <div class="ballot-grid">
+                {% for category in categories %}
+                <div class="category-section">
+                    <h3 class="category-title">{{ category.name }}</h3>
+                    
+                    {% for candidate in category.candidates.all %}
+                        {% if candidate.is_active %}
+                        <div class="candidate-option">
+                            <input type="radio" 
+                                   name="category_{{ category.id }}" 
+                                   value="{{ candidate.id }}" 
+                                   id="candidate_{{ candidate.id }}"
+                                   class="radio-input">
+                            <label for="candidate_{{ candidate.id }}" class="candidate-label">
+                                {% if candidate.photo %}
+                                <img src="{{ candidate.photo.url }}" alt="{{ candidate.name }}" class="candidate-photo">
+                                {% else %}
+                                <div class="candidate-photo-placeholder">
+                                    <span>{{ candidate.name|first }}</span>
+                                </div>
+                                {% endif %}
+                                <div class="candidate-info">
+                                    <span class="candidate-name">{{ candidate.name }}</span>
+                                    {% if candidate.party %}
+                                    <span class="candidate-party">{{ candidate.party }}</span>
+                                    {% endif %}
+                                </div>
+                            </label>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                {% empty %}
+                <p class="no-elections">No active elections at this time.</p>
+                {% endfor %}
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <button type="submit" class="btn-submit-vote">
+                    Submit Vote
+                    <span class="checkmark">✓</span>
+                </button>
+                <p class="vote-warning">Review your selections carefully, you only vote once.</p>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/ballot.js' %}"></script>
+{% endblock %}

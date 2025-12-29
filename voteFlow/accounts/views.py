@@ -13,7 +13,7 @@ def register(request):
             user = form.save()
             login(request, user)
             messages.success(request, 'Account created successfully!')
-            return redirect('home')  # Redirect to home or dashboard
+            return redirect('voting:ballot')  # Redirect to voting ballot
         else:
             messages.error(request, 'Please correct the errors below.')
     else:
@@ -31,7 +31,7 @@ def signin(request):
         if user is not None:
             login(request, user)
             messages.success(request, 'Welcome back!')
-            return redirect('home')
+            return redirect('voting:ballot')  # Redirect to voting ballot
         else:
             messages.error(request, 'Invalid username or password.')
     

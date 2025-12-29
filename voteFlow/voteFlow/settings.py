@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+from decouple import config, Csv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,12 +21,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-_capfh#cb2*-=^)r65(e+4*eeue8$m6rrqxzy36d#$^0*o!lgn'
+SECRET_KEY = config('SECRET_KEY', default='django-insecure-_capfh#cb2*-=^)r65(e+4*eeue8$m6rrqxzy36d#$^0*o!lgn')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = config('DEBUG', default=True, cast=bool)
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=Csv())
 
 
 # Application definition
@@ -38,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'accounts',
+    'voting',
 ]
 
 MIDDLEWARE = [
@@ -119,8 +121,21 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+# Media files (User uploads)
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 # Custom User Model
 AUTH_USER_MODEL = 'accounts.CustomUser'
 
+# Login/Logout URLs
+LOGIN_URL = 'accounts:signin'
+LOGIN_REDIRECT_URL = 'voting:ballot'
+LOGOUT_REDIRECT_URL = 'accounts:signin'
+
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Voting Configuration
+# Time in minutes before a user can vote again (0 = unlimited voting)
+VOTE_COOLDOWN_MINUTES = config('VOTE_COOLDOWN_MINUTES', default=1, cast=int)

@@ -1,0 +1,408 @@
+/* Ballot Page Styles */
+
+/* Ballot Container */
+.ballot-container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Ballot Card */
+.ballot-card {
+    background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 0;
+    padding: 50px 60px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    position: relative;
+    border: 3px solid #d1d5db;
+}
+
+/* Decorative Corners */
+.corner-decoration {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 3px solid #8b5cf6;
+    opacity: 0.6;
+}
+
+.corner-decoration.top-left {
+    top: 15px;
+    left: 15px;
+    border-right: none;
+    border-bottom: none;
+    border-top-left-radius: 8px;
+}
+
+.corner-decoration.top-right {
+    top: 15px;
+    right: 15px;
+    border-left: none;
+    border-bottom: none;
+    border-top-right-radius: 8px;
+}
+
+.corner-decoration.bottom-left {
+    bottom: 15px;
+    left: 15px;
+    border-right: none;
+    border-top: none;
+    border-bottom-left-radius: 8px;
+}
+
+.corner-decoration.bottom-right {
+    bottom: 15px;
+    right: 15px;
+    border-left: none;
+    border-top: none;
+    border-bottom-right-radius: 8px;
+}
+
+/* Ballot Header */
+.ballot-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.ballot-logo {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 8px;
+}
+
+.ballot-brand {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin: 0;
+}
+
+.ballot-subtitle {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 5px 0 0 0;
+}
+
+/* Ballot Title */
+.ballot-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin: 25px 0 15px 0;
+}
+
+.title-divider {
+    width: 200px;
+    height: 2px;
+    background: repeating-linear-gradient(
+        to right,
+        #9ca3af 0px,
+        #9ca3af 10px,
+        transparent 10px,
+        transparent 20px
+    );
+    margin: 0 auto 30px auto;
+}
+
+/* Voting Form */
+.voting-form {
+    width: 100%;
+}
+
+/* Ballot Grid */
+.ballot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* Category Section */
+.category-section {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.category-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin: 0 0 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+/* Candidate Option */
+.candidate-option {
+    margin-bottom: 12px;
+}
+
+.radio-input {
+    display: none;
+}
+
+.candidate-label {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.candidate-label:hover {
+    border-color: #8b5cf6;
+    background: #f9fafb;
+}
+
+.radio-input:checked + .candidate-label {
+    border-color: #1e3a8a;
+    background: #eff6ff;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+/* Candidate Photo */
+.candidate-photo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 12px;
+    border: 2px solid #e5e7eb;
+}
+
+.candidate-photo-placeholder {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    border: 2px solid #e5e7eb;
+}
+
+.candidate-photo-placeholder span {
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Candidate Info */
+.candidate-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.candidate-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.candidate-party {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* Submit Section */
+.submit-section {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 2px solid #e5e7eb;
+}
+
+.btn-submit-vote {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b4d99 100%);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-submit-vote:hover {
+    background: linear-gradient(135deg, #3b4d99 0%, #1e3a8a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+}
+
+.btn-submit-vote:active {
+    transform: translateY(0);
+}
+
+.checkmark {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.vote-warning {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* Thank You Card */
+.thank-you-card {
+    max-width: 600px;
+    text-align: center;
+}
+
+.thank-you-content {
+    padding: 40px 20px;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    font-size: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px auto;
+}
+
+.thank-you-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+.thank-you-message {
+    font-size: 16px;
+    color: #4b5563;
+    margin-bottom: 20px;
+}
+
+.vote-details {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 20px;
+}
+
+.thank-you-note {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.btn-home {
+    display: inline-block;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b4d99 100%);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-home:hover {
+    background: linear-gradient(135deg, #3b4d99 0%, #1e3a8a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+}
+
+/* Messages */
+.messages {
+    margin-bottom: 25px;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.message.success {
+    background-color: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+
+.message.error {
+    background-color: #fff5f5;
+    border: 1px solid #fc8181;
+    color: #c53030;
+}
+
+.message.info {
+    background-color: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #1e40af;
+}
+
+/* No Elections */
+.no-elections {
+    text-align: center;
+    color: #6b7280;
+    padding: 40px;
+    font-size: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ballot-card {
+        padding: 30px 25px;
+    }
+    
+    .ballot-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .ballot-title {
+        font-size: 26px;
+    }
+    
+    .corner-decoration {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .corner-decoration.top-left,
+    .corner-decoration.top-right {
+        top: 10px;
+    }
+    
+    .corner-decoration.bottom-left,
+    .corner-decoration.bottom-right {
+        bottom: 10px;
+    }
+    
+    .corner-decoration.top-left,
+    .corner-decoration.bottom-left {
+        left: 10px;
+    }
+    
+    .corner-decoration.top-right,
+    .corner-decoration.bottom-right {
+        right: 10px;
+    }
+}
