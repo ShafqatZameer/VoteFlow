@@ -31,13 +31,13 @@
         {% endif %}
         
         <!-- Login Form -->
-        <form method="post" class="login-form">
+        <form method="post" action="{% url 'accounts:signin' %}" class="login-form">
             {% csrf_token %}
             
-            <!-- Full Address (Username) -->
+            <!-- Username -->
             <div class="form-group full-width">
-                <label for="username">Full Address</label>
-                <input type="text" name="username" id="username" class="form-input" placeholder="Full Address" required>
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" class="form-input" placeholder="Enter your username" required>
             </div>
             
             <!-- Password -->

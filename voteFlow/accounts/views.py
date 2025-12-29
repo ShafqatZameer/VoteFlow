@@ -1,10 +1,12 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth import login, authenticate, logout
+from django.views.decorators.csrf import csrf_exempt
 from .forms import RegistrationForm
 
 # Create your views here.
 
+@csrf_exempt
 def register(request):
     """Handle user registration"""
     # Redirect if already logged in
@@ -25,6 +27,7 @@ def register(request):
     
     return render(request, 'accounts/register.html', {'form': form})
 
+@csrf_exempt
 def signin(request):
     """Handle user sign in"""
     # Redirect if already logged in

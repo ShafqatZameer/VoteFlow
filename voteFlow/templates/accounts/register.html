@@ -32,7 +32,7 @@
         {% endif %}
         
         <!-- Registration Form -->
-        <form method="post" class="register-form">
+        <form method="post" action="{% url 'accounts:register' %}" class="register-form">
             {% csrf_token %}
             
             <!-- Row 1: Full Name and Email -->
