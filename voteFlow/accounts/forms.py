@@ -61,6 +61,8 @@ class RegistrationForm(UserCreationForm):
     
     def save(self, commit=True):
         user = super().save(commit=False)
+        # Auto-generate username from phone number (unique identifier)
+        user.username = self.cleaned_data['phone_number'].replace(' ', '').replace('-', '')
         user.full_name = self.cleaned_data['full_name']
         user.email = self.cleaned_data['email']
         user.city = self.cleaned_data['city']

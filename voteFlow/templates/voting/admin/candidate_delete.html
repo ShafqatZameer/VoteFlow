@@ -1,0 +1,39 @@
+{% extends 'voting/admin/base_admin.html' %}
+
+{% block admin_title %}Delete Candidate{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+    <h2>Delete Candidate</h2>
+    
+    <div style="margin-top: 20px;">
+        <div class="alert alert-warning">
+            <strong>Warning!</strong> Are you sure you want to delete this candidate? This action cannot be undone.
+        </div>
+        
+        <div style="margin: 20px 0; padding: 20px; background: #f7fafc; border-radius: 8px;">
+            <div style="display: flex; align-items: center; gap: 20px;">
+                {% if candidate.photo %}
+                    <img src="{{ candidate.photo.url }}" alt="{{ candidate.name }}" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;">
+                {% else %}
+                    <div style="width: 100px; height: 100px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #718096; font-size: 36px;">
+                        {{ candidate.name|first }}
+                    </div>
+                {% endif %}
+                
+                <div>
+                    <h3 style="margin: 0; color: #2d3748;">{{ candidate.name }}</h3>
+                    <p style="margin: 5px 0; color: #718096;">{{ candidate.party|default:"No party" }}</p>
+                    <p style="margin: 5px 0; color: #718096;">Category: {{ candidate.category.name }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <form method="post" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn-danger">Yes, Delete Candidate</button>
+            <a href="{% url 'voting:admin_candidates' %}" class="btn-warning">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

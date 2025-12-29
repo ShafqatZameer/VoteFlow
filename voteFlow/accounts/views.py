@@ -1,19 +1,23 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from django.contrib.auth import login, authenticate
+from django.contrib.auth import login, authenticate, logout
 from .forms import RegistrationForm
 
 # Create your views here.
 
 def register(request):
     """Handle user registration"""
+    # Redirect if already logged in
+    if request.user.is_authenticated:
+        return redirect('home')
+    
     if request.method == 'POST':
         form = RegistrationForm(request.POST)
         if form.is_valid():
             user = form.save()
-            login(request, user)
-            messages.success(request, 'Account created successfully!')
-            return redirect('voting:ballot')  # Redirect to voting ballot
+            # Don't auto-login, redirect to login page
+            messages.success(request, 'Account created successfully! Please login to continue.')
+            return redirect('accounts:signin')  # Redirect to login page
         else:
             messages.error(request, 'Please correct the errors below.')
     else:
@@ -23,6 +27,10 @@ def register(request):
 
 def signin(request):
     """Handle user sign in"""
+    # Redirect if already logged in
+    if request.user.is_authenticated:
+        return redirect('home')
+    
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
@@ -30,9 +38,16 @@ def signin(request):
         user = authenticate(request, username=username, password=password)
         if user is not None:
             login(request, user)
-            messages.success(request, 'Welcome back!')
-            return redirect('voting:ballot')  # Redirect to voting ballot
+            messages.success(request, f'Welcome back, {user.get_full_name() or user.username}!')
+            return redirect('home')  # Redirect to /home
         else:
             messages.error(request, 'Invalid username or password.')
     
     return render(request, 'accounts/signin.html')
+
+
+def user_logout(request):
+    """Handle user logout"""
+    logout(request)
+    messages.success(request, 'You have been logged out successfully.')
+    return redirect('accounts:signin')

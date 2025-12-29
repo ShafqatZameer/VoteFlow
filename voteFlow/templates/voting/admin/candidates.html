@@ -1,0 +1,126 @@
+{% extends 'voting/admin/base_admin.html' %}
+
+{% block admin_title %}Manage Candidates{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+    <h2>Add New Candidate</h2>
+    <form method="post" enctype="multipart/form-data" style="margin-top: 20px;">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.category.id_for_label }}">Category *</label>
+            {{ form.category }}
+            {% if form.category.errors %}
+                <div class="alert alert-error">{{ form.category.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.name.id_for_label }}">Candidate Name *</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+                <div class="alert alert-error">{{ form.name.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.party.id_for_label }}">Party</label>
+            {{ form.party }}
+            {% if form.party.errors %}
+                <div class="alert alert-error">{{ form.party.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.photo.id_for_label }}">Photo</label>
+            {{ form.photo }}
+            {% if form.photo.errors %}
+                <div class="alert alert-error">{{ form.photo.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.description.id_for_label }}">Description</label>
+            {{ form.description }}
+            {% if form.description.errors %}
+                <div class="alert alert-error">{{ form.description.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.order.id_for_label }}">Order</label>
+            {{ form.order }}
+            {% if form.order.errors %}
+                <div class="alert alert-error">{{ form.order.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label>
+                {{ form.is_active }}
+                Active
+            </label>
+            {% if form.is_active.errors %}
+                <div class="alert alert-error">{{ form.is_active.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="btn-primary">Add Candidate</button>
+    </form>
+</div>
+
+<div class="admin-card" style="margin-top: 30px;">
+    <h2>All Candidates</h2>
+    
+    {% if candidates %}
+        <div class="table-responsive" style="margin-top: 20px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Party</th>
+                        <th>Category</th>
+                        <th>Order</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for candidate in candidates %}
+                    <tr>
+                        <td>
+                            {% if candidate.photo %}
+                                <img src="{{ candidate.photo.url }}" alt="{{ candidate.name }}" class="candidate-photo-small">
+                            {% else %}
+                                <div style="width: 50px; height: 50px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #718096;">
+                                    {{ candidate.name|first }}
+                                </div>
+                            {% endif %}
+                        </td>
+                        <td><strong>{{ candidate.name }}</strong></td>
+                        <td>{{ candidate.party|default:"-" }}</td>
+                        <td>{{ candidate.category.name }}</td>
+                        <td>{{ candidate.order }}</td>
+                        <td>
+                            {% if candidate.is_active %}
+                                <span class="badge badge-success">Active</span>
+                            {% else %}
+                                <span class="badge badge-danger">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'voting:admin_candidate_edit' candidate.id %}" class="btn-warning btn-sm">Edit</a>
+                            <a href="{% url 'voting:admin_candidate_delete' candidate.id %}" class="btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p style="color: #718096; margin-top: 20px;">No candidates found. Add your first candidate using the form above.</p>
+    {% endif %}
+</div>
+{% endblock %}

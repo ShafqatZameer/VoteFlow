@@ -1,38 +1,39 @@
-{% extends 'base.html' %}
 {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - VoteFlow</title>
+    <link rel="stylesheet" href="{% static 'css/success.css' %}">
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-card">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <img src="{% static 'images/VoteFlowLogo.png' %}" alt="VoteFlow Logo" class="success-logo">
+            </div>
 
-{% block title %}Thank You - VoteFlow{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/ballot.css' %}">
-{% endblock %}
-
-{% block content %}
-<div class="ballot-container">
-    <div class="ballot-card thank-you-card">
-        <!-- Header -->
-        <div class="ballot-header">
-            <img src="{% static 'images/VoteFlowLogo.png' %}" alt="VoteFlow Logo" class="ballot-logo">
-            <h1 class="ballot-brand">VoteFlow</h1>
-        </div>
-        
-        <!-- Thank You Message -->
-        <div class="thank-you-content">
-            <div class="success-icon">✓</div>
-            <h2 class="thank-you-title">Thank You for Voting!</h2>
-            <p class="thank-you-message">
-                Your vote has been successfully recorded and will be counted.
-            </p>
-            {% if ballot %}
-            <p class="vote-details">
-                Submitted on: {{ ballot.submitted_at|date:"F d, Y \a\t h:i A" }}
-            </p>
-            {% endif %}
-            <p class="thank-you-note">
-                Your participation in this democratic process is greatly appreciated.
-            </p>
-            <a href="{% url 'home' %}" class="btn-home">Return to Home</a>
+            <!-- Content -->
+            <div class="success-content">
+                <h1 class="brand-name">VoteFlow</h1>
+                <h2 class="success-title">Thank You for Voting!</h2>
+                <p class="success-message">Your vote has been successfully recorded.</p>
+                
+                {% if ballot %}
+                <div class="vote-info">
+                    <p class="vote-timestamp">
+                        <strong>Vote Submitted:</strong><br>
+                        {{ ballot.submitted_at|date:"F d, Y" }} at {{ ballot.submitted_at|time:"h:i A" }}
+                    </p>
+                </div>
+                {% endif %}
+                
+                <a href="{% url 'home' %}" class="btn-home">← Back to Home</a>
+            </div>
         </div>
     </div>
-</div>
-{% endblock %}
+</body>
+</html>
+

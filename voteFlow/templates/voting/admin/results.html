@@ -1,0 +1,58 @@
+{% extends 'voting/admin/base_admin.html' %}
+
+{% block admin_title %}All Votes Cast{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+    <h2>All Votes Cast</h2>
+    <p style="color: #718096; margin-top: 10px;">Complete list of all votes cast by users</p>
+    
+    {% if votes %}
+        <div class="table-responsive" style="margin-top: 20px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Voter</th>
+                        <th>Category</th>
+                        <th>Candidate</th>
+                        <th>Party</th>
+                        <th>Voted At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for vote in votes %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>{{ vote.user.username }}</strong></td>
+                        <td>{{ vote.category.name }}</td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                {% if vote.candidate.photo %}
+                                    <img src="{{ vote.candidate.photo.url }}" alt="{{ vote.candidate.name }}" class="candidate-photo-small">
+                                {% else %}
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #718096;">
+                                        {{ vote.candidate.name|first }}
+                                    </div>
+                                {% endif %}
+                                <span>{{ vote.candidate.name }}</span>
+                            </div>
+                        </td>
+                        <td>{{ vote.candidate.party|default:"-" }}</td>
+                        <td>{{ vote.voted_at|date:"M d, Y H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: #f7fafc; border-radius: 8px;">
+            <strong>Total Votes:</strong> {{ votes|length }}
+        </div>
+    {% else %}
+        <div style="margin-top: 20px; padding: 30px; text-align: center; background: #f7fafc; border-radius: 8px;">
+            <p style="color: #718096; margin: 0;">No votes have been cast yet.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -21,18 +21,20 @@ def ballot(request):
             cooldown_period = timedelta(minutes=cooldown_minutes)
             
             if time_since_vote < cooldown_period:
+                # User already voted, redirect to thank you (can't change vote)
                 remaining_time = cooldown_period - time_since_vote
                 minutes_left = int(remaining_time.total_seconds() / 60)
                 seconds_left = int(remaining_time.total_seconds() % 60)
-                messages.warning(request, f'You can vote again in {minutes_left} minute(s) and {seconds_left} second(s).')
+                messages.info(request, f'You have already voted. You can vote again in {minutes_left} minute(s) and {seconds_left} second(s).')
                 return redirect('voting:thank_you')
             else:
-                # Reset ballot for new vote
-                user_ballot.is_complete = False
-                user_ballot.save()
+                # Cooldown period passed - allow new vote (not modification)
+                # Delete old ballot and votes to start fresh
                 Vote.objects.filter(user=request.user).delete()
+                user_ballot.delete()
         else:
-            messages.info(request, 'You have already submitted your vote.')
+            # If cooldown is 0, voting is locked permanently after first vote (can't change)
+            messages.info(request, 'You have already submitted your vote. Vote modification is not allowed.')
             return redirect('voting:thank_you')
     
     # Get all active categories and candidates
@@ -78,4 +80,10 @@ def ballot(request):
 def thank_you(request):
     """Thank you page after voting"""
     ballot = Ballot.objects.filter(user=request.user, is_complete=True).first()
+    
+    # Prevent unauthorized access - redirect to ballot if no vote submitted
+    if not ballot:
+        messages.info(request, 'Please submit your vote first.')
+        return redirect('voting:ballot')
+    
     return render(request, 'voting/thank_you.html', {'ballot': ballot})

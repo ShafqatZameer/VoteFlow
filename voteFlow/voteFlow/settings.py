@@ -107,11 +107,13 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+# Set to your local timezone (e.g., 'Asia/Karachi', 'America/New_York', 'Europe/London')
+# You can find your timezone at: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+TIME_ZONE = 'Asia/Karachi'  # Change this to your timezone
 
 USE_I18N = True
 
-USE_TZ = True
+USE_TZ = True  # Keep True to use timezone-aware datetimes
 
 
 # Static files (CSS, JavaScript, Images)
@@ -129,9 +131,9 @@ MEDIA_ROOT = BASE_DIR / 'media'
 AUTH_USER_MODEL = 'accounts.CustomUser'
 
 # Login/Logout URLs
-LOGIN_URL = 'accounts:signin'
-LOGIN_REDIRECT_URL = 'voting:ballot'
-LOGOUT_REDIRECT_URL = 'accounts:signin'
+LOGIN_URL = 'accounts:signin'  # Where to redirect for @login_required
+LOGIN_REDIRECT_URL = 'home'  # Where to redirect after login via LoginView
+LOGOUT_REDIRECT_URL = 'accounts:signin'  # Redirect to login after logout
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

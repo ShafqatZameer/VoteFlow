@@ -1,0 +1,45 @@
+{% extends 'voting/admin/base_admin.html' %}
+
+{% block admin_title %}Dashboard{% endblock %}
+
+{% block admin_content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Categories</div>
+        <div class="stat-value">{{ total_categories }}</div>
+    </div>
+    
+    <div class="stat-card" style="border-left-color: #48bb78;">
+        <div class="stat-label">Total Candidates</div>
+        <div class="stat-value">{{ total_candidates }}</div>
+    </div>
+    
+    <div class="stat-card" style="border-left-color: #ed8936;">
+        <div class="stat-label">Total Votes Cast</div>
+        <div class="stat-value">{{ total_votes }}</div>
+    </div>
+</div>
+
+<div class="admin-card">
+    <h2>Quick Actions</h2>
+    <div style="margin-top: 20px; display: flex; gap: 15px; flex-wrap: wrap;">
+        <a href="{% url 'voting:admin_candidates' %}" class="btn-primary">
+            👥 Manage Candidates
+        </a>
+        <a href="{% url 'voting:admin_results' %}" class="btn-primary">
+            📋 View All Votes
+        </a>
+        <a href="{% url 'voting:admin_vote_summary' %}" class="btn-primary">
+            📈 View Vote Summary
+        </a>
+    </div>
+</div>
+
+<div class="admin-card">
+    <h2>Welcome, {{ user.username }}!</h2>
+    <p style="color: #718096; margin-top: 10px;">
+        Use the navigation menu on the left to manage your election system. You can add candidates, 
+        view voting results, and monitor the election progress.
+    </p>
+</div>
+{% endblock %}

@@ -7,7 +7,7 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #f5f7fa;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -26,7 +26,7 @@ input[type="password"] {
     font-size: 14px;
     color: #2d3748;
     transition: all 0.3s ease;
-    background-color: #f7fafc;
+    background-color: #ffffff;
 }
 
 input[type="text"]:focus,

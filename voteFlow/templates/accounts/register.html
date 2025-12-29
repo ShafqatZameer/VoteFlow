@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - VoteFlow{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="register-card">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <img src="{% static 'images/VoteFlowLogo.png' %}" alt="VoteFlow Logo" class="logo">
+            <h1 class="brand-name">VoteFlow</h1>
+        </div>
+        
+        <!-- Registration Title -->
+        <h2 class="register-title">Create Your Account</h2>
+        <p class="register-subtitle">Join VoteFlow and make your voice heard</p>
+        
+        <!-- Display Messages -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <!-- Registration Form -->
+        <form method="post" class="register-form">
+            {% csrf_token %}
+            
+            <!-- Row 1: Full Name and Email -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.full_name.id_for_label }}">Full Name</label>
+                    {{ form.full_name }}
+                    {% if form.full_name.errors %}
+                        <div class="error-message">{{ form.full_name.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}">Email Address</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <div class="error-message">{{ form.email.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Row 2: City and NA No -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.city.id_for_label }}">City</label>
+                    {{ form.city }}
+                    {% if form.city.errors %}
+                        <div class="error-message">{{ form.city.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.na_no.id_for_label }}">NA No. (National Assembly)</label>
+                    {{ form.na_no }}
+                    {% if form.na_no.errors %}
+                        <div class="error-message">{{ form.na_no.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Phone Number - Full Width -->
+            <div class="form-group full-width">
+                <label for="{{ form.phone_number.id_for_label }}">
+                    Phone Number
+                    <span class="info-icon" title="{{ form.phone_number.help_text }}">ℹ️</span>
+                </label>
+                {{ form.phone_number }}
+                <small class="help-text">{{ form.phone_number.help_text }}</small>
+                {% if form.phone_number.errors %}
+                    <div class="error-message">{{ form.phone_number.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Row 3: Password and Confirm Password -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.password1.id_for_label }}">Password</label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}
+                        <div class="error-message">{{ form.password1.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}
+                        <div class="error-message">{{ form.password2.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Non-field errors (like password mismatch) -->
+            {% if form.non_field_errors %}
+                <div class="error-message">
+                    {{ form.non_field_errors.0 }}
+                </div>
+            {% endif %}
+            
+            <!-- Submit Button -->
+            <button type="submit" class="btn-register">Create Account</button>
+        </form>
+        
+        <!-- Login Link -->
+        <div class="register-links">
+            <p class="signin-link">
+                Already have an account? <a href="{% url 'accounts:signin' %}">Sign in here.</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

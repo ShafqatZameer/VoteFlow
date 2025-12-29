@@ -1,26 +1,63 @@
-{% extends 'base.html' %}
 {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - VoteFlow</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+    <div class="home-container">
+        <div class="home-card">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <img src="{% static 'images/VoteFlowLogo.png' %}" alt="VoteFlow Logo" class="home-logo">
+                <h1 class="brand-name">VoteFlow</h1>
+                <p class="tagline">Your Voice, Your Choice</p>
+            </div>
 
-{% block title %}Home - VoteFlow{% endblock %}
+            <!-- Navigation Section -->
+            <div class="nav-section">
+                {% if user.is_authenticated %}
+                    <div class="user-info">
+                        <p class="welcome-text">Welcome back, <strong>{{ user.full_name|default:user.username }}</strong>!</p>
+                    </div>
+                    <div class="nav-buttons">
+                        <a href="{% url 'voting:ballot' %}" class="btn btn-primary">Cast Your Vote</a>
+                        {% if user.is_staff %}
+                        <a href="{% url 'voting:admin_dashboard' %}" class="btn btn-primary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">Admin Panel</a>
+                        {% endif %}
+                        <a href="{% url 'accounts:logout' %}" class="btn btn-secondary">Logout</a>
+                    </div>
+                {% else %}
+                    <div class="nav-buttons">
+                        <a href="{% url 'accounts:signin' %}" class="btn btn-primary">Login</a>
+                        <a href="{% url 'accounts:register' %}" class="btn btn-secondary">Register</a>
+                    </div>
+                {% endif %}
+            </div>
 
-{% block content %}
-<div class="registration-container">
-    <div class="registration-card">
-        <!-- Logo Section -->
-        <div class="logo-section">
-            <img src="{% static 'images/VoteFlowLogo.png' %}" alt="VoteFlow Logo" class="logo">
-            <h1 class="brand-name">VoteFlow</h1>
-        </div>
-        
-        <h2 class="form-title">Welcome to VoteFlow!</h2>
-        
-        <p style="text-align: center; margin: 20px 0; color: #4a5568;">
-            Your account has been created successfully.
-        </p>
-        
-        <div style="text-align: center; margin-top: 30px;">
-            <a href="{% url 'accounts:register' %}" style="color: #4299e1; text-decoration: none; font-weight: 600;">← Back to Registration</a>
+            <!-- Info Section -->
+            <div class="info-section">
+                <div class="info-card">
+                    <div class="info-icon">🔒</div>
+                    <h3>Secure Voting</h3>
+                    <p>Your vote is encrypted and securely stored</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⚡</div>
+                    <h3>Fast & Easy</h3>
+                    <p>Vote in just a few clicks</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">✓</div>
+                    <h3>Transparent</h3>
+                    <p>Every vote counts and is verified</p>
+                </div>
+            </div>
         </div>
     </div>
-</div>
-{% endblock %}
+</body>
+</html>
+
